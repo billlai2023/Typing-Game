@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wings of Fire - Typing Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Wings of Fire Theme -->
+        <header>
+            <h1>🐉 Wings of Fire: Typing Adventure 🐉</h1>
+            <p class="tagline">Master your typing skills, young dragon!</p>
+        </header>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h2>Choose Your Dragon Tribe</h2>
+                <p class="instruction">Select your difficulty level to begin your training</p>
+
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn dragonet" onclick="startGame('easy')">
+                        <span class="level-icon">🥚</span>
+                        <span class="level-name">Dragonet</span>
+                        <span class="level-desc">Simple words - Perfect for beginners</span>
+                    </button>
+
+                    <button class="difficulty-btn young-dragon" onclick="startGame('medium')">
+                        <span class="level-icon">🐲</span>
+                        <span class="level-name">Young Dragon</span>
+                        <span class="level-desc">Sentences - For growing dragons</span>
+                    </button>
+
+                    <button class="difficulty-btn dragon-queen" onclick="startGame('hard')">
+                        <span class="level-icon">👑</span>
+                        <span class="level-name">Dragon Queen</span>
+                        <span class="level-desc">Long passages - Master level</span>
+                    </button>
+                </div>
+
+                <button class="secondary-btn" onclick="showLeaderboard()">📊 View Leaderboard</button>
+                <button class="secondary-btn" onclick="showTutorial()">📚 Typing Tips & Posture Guide</button>
+            </div>
+        </div>
+
+        <!-- Posture Tutorial -->
+        <div id="tutorial-screen" class="screen">
+            <div class="tutorial-content">
+                <h2>Proper Typing Posture</h2>
+                <div class="posture-guide">
+                    <div class="posture-item">
+                        <h3>🪑 Sitting Position</h3>
+                        <ul>
+                            <li>Sit up straight with your back against the chair</li>
+                            <li>Keep your feet flat on the floor</li>
+                            <li>Position yourself about an arm's length from the screen</li>
+                        </ul>
+                    </div>
+                    <div class="posture-item">
+                        <h3>✋ Hand Position</h3>
+                        <ul>
+                            <li>Keep your wrists straight and relaxed</li>
+                            <li>Home row: Left fingers on A, S, D, F - Right fingers on J, K, L, ;</li>
+                            <li>Curve your fingers slightly, like holding a tennis ball</li>
+                        </ul>
+                    </div>
+                    <div class="posture-item">
+                        <h3>👀 Screen Position</h3>
+                        <ul>
+                            <li>Top of screen at or below eye level</li>
+                            <li>Look at the screen, not your fingers!</li>
+                            <li>Reduce glare by adjusting screen brightness</li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="primary-btn" onclick="showMainMenu()">Got it! Let's Type!</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">WPM</span>
+                        <span class="stat-value" id="wpm">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="accuracy">100%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="score">0</span>
+                    </div>
+                </div>
+                <button class="quit-btn" onclick="quitGame()">🏠 Quit</button>
+            </div>
+
+            <div class="game-area">
+                <div id="posture-reminder" class="posture-reminder hidden">
+                    <p>🐉 Remember: Sit up straight and keep your wrists level!</p>
+                </div>
+
+                <div class="text-display">
+                    <p id="target-text"></p>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="typing-input" placeholder="Start typing here..." disabled>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <div class="finger-guide">
+                    <p>💡 Tip: <span id="current-tip">Keep your fingers on the home row!</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <h2>🎉 Training Complete!</h2>
+                <div id="dragon-rank" class="dragon-rank"></div>
+
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="stat-label">Final WPM</span>
+                        <span class="stat-value" id="final-wpm">0</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="final-accuracy">0%</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="final-score">0</span>
+                    </div>
+                </div>
+
+                <div class="name-entry">
+                    <input type="text" id="player-name" placeholder="Enter your dragon name" maxlength="20">
+                    <button class="primary-btn" onclick="saveScore()">Save to Leaderboard</button>
+                </div>
+
+                <button class="secondary-btn" onclick="showMainMenu()">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen">
+            <div class="leaderboard-content">
+                <h2>🏆 Dragon Leaderboard 🏆</h2>
+
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" onclick="showLeaderboardTab('easy')">Dragonet</button>
+                    <button class="tab-btn" onclick="showLeaderboardTab('medium')">Young Dragon</button>
+                    <button class="tab-btn" onclick="showLeaderboardTab('hard')">Dragon Queen</button>
+                </div>
+
+                <div id="leaderboard-list" class="leaderboard-list">
+                    <!-- Leaderboard entries will be inserted here -->
+                </div>
+
+                <button class="secondary-btn" onclick="showMainMenu()">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
