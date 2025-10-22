@@ -24,24 +24,38 @@
                     <button class="difficulty-btn dragonet" onclick="startGame('easy')">
                         <span class="level-icon">🥚</span>
                         <span class="level-name">Dragonet</span>
-                        <span class="level-desc">Simple words - Perfect for beginners</span>
+                        <span class="level-desc">Simple words - 10 levels</span>
                     </button>
 
                     <button class="difficulty-btn young-dragon" onclick="startGame('medium')">
                         <span class="level-icon">🐲</span>
                         <span class="level-name">Young Dragon</span>
-                        <span class="level-desc">Sentences - For growing dragons</span>
+                        <span class="level-desc">Sentences - 10 levels</span>
                     </button>
 
                     <button class="difficulty-btn dragon-queen" onclick="startGame('hard')">
                         <span class="level-icon">👑</span>
                         <span class="level-name">Dragon Queen</span>
-                        <span class="level-desc">Long passages - Master level</span>
+                        <span class="level-desc">Long passages - 10 levels</span>
                     </button>
                 </div>
 
                 <button class="secondary-btn" onclick="showLeaderboard()">📊 View Leaderboard</button>
                 <button class="secondary-btn" onclick="showTutorial()">📚 Typing Tips & Posture Guide</button>
+            </div>
+        </div>
+
+        <!-- Level Select Screen -->
+        <div id="level-select-screen" class="screen">
+            <div class="level-select-content">
+                <h2>Choose Your Level</h2>
+                <p class="instruction">Complete levels to unlock more challenges!</p>
+
+                <div id="level-grid" class="level-grid">
+                    <!-- Level cards will be inserted here by JavaScript -->
+                </div>
+
+                <button class="secondary-btn" onclick="showMainMenu()">Back to Menu</button>
             </div>
         </div>
 
@@ -82,6 +96,9 @@
         <!-- Game Screen -->
         <div id="game-screen" class="screen">
             <div class="game-header">
+                <div class="level-info">
+                    <h3 id="current-level-display">Level 1</h3>
+                </div>
                 <div class="stats">
                     <div class="stat-item">
                         <span class="stat-label">WPM</span>
@@ -104,6 +121,16 @@
                     <p>🐉 Remember: Sit up straight and keep your wrists level!</p>
                 </div>
 
+                <!-- Flying Dragon Animation -->
+                <div class="dragon-track">
+                    <div id="flying-dragon" class="flying-dragon">🐉</div>
+                    <div class="dragon-finish">🎯</div>
+                </div>
+
+                <!-- Combo Display -->
+                <div id="combo-counter" class="combo-counter"></div>
+                <div id="combo-popup" class="combo-popup"></div>
+
                 <div class="text-display">
                     <p id="target-text"></p>
                 </div>
@@ -125,12 +152,19 @@
         <!-- Results Screen -->
         <div id="results-screen" class="screen">
             <div class="results-content">
-                <h2>🎉 Training Complete!</h2>
+                <h2>🎉 Level Complete!</h2>
+
+                <!-- Stars Display -->
+                <div class="stars-container">
+                    <h3>Stars Earned</h3>
+                    <div id="stars-earned" class="stars-display"></div>
+                </div>
+
                 <div id="dragon-rank" class="dragon-rank"></div>
 
                 <div class="final-stats">
                     <div class="final-stat">
-                        <span class="stat-label">Final WPM</span>
+                        <span class="stat-label">WPM</span>
                         <span class="stat-value" id="final-wpm">0</span>
                     </div>
                     <div class="final-stat">
@@ -141,16 +175,28 @@
                         <span class="stat-label">Score</span>
                         <span class="stat-value" id="final-score">0</span>
                     </div>
+                    <div class="final-stat">
+                        <span class="stat-label">Max Combo</span>
+                        <span class="stat-value" id="final-combo">0</span>
+                    </div>
                 </div>
 
-                <div class="name-entry">
-                    <input type="text" id="player-name" placeholder="Enter your dragon name" maxlength="20">
-                    <button class="primary-btn" onclick="saveScore()">Save to Leaderboard</button>
+                <!-- Achievements -->
+                <div class="achievements-container">
+                    <h3>Achievements Unlocked!</h3>
+                    <div id="achievements-earned" class="achievements-display"></div>
                 </div>
 
-                <button class="secondary-btn" onclick="showMainMenu()">Back to Menu</button>
+                <div class="result-buttons">
+                    <button id="next-level-btn" class="primary-btn" style="display:none;">Next Level ➡️</button>
+                    <button class="secondary-btn" onclick="showLevelSelect(gameState.difficulty)">Level Select</button>
+                    <button class="secondary-btn" onclick="showMainMenu()">Main Menu</button>
+                </div>
             </div>
         </div>
+
+        <!-- Celebration Container -->
+        <div id="celebration-container" class="celebration-container"></div>
 
         <!-- Leaderboard Screen -->
         <div id="leaderboard-screen" class="screen">
